@@ -13,8 +13,9 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def build(output):
-    config = json.loads((ROOT / "coa-addons.json").read_text(encoding="utf-8"))
+def build(output, manifest_path=None):
+    manifest_path = manifest_path or ROOT / "coa-addons.json"
+    config = json.loads(manifest_path.read_text(encoding="utf-8"))
     if output.exists():
         raise ValueError("Output must be a new directory; existing releases are never overwritten")
     packages = []
@@ -66,6 +67,7 @@ def build(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--manifest", type=Path, help="Separate release manifest (default: coa-addons.json)")
     options = parser.parse_args()
-    result = build(options.output.resolve())
+    result = build(options.output.resolve(), options.manifest.resolve() if options.manifest else None)
     print("Packaged " + result["release_id"] + ": " + str(len(result["packages"])) + " addons")

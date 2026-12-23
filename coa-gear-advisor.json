@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "release_id": "gear-advisor-1.0.1",
+  "compatibility": "Ascension/Conquest of Azeroth interface 30300; guidance based on December 20 G1 server profile. Other clients and class data unverified.",
+  "addons": [
+    {
+      "id": "CoAGearAdvisor",
+      "version": "1.0.1",
+      "interface": 30300,
+      "requires_server": null,
+      "files": [
+        "COPYING",
+        "CoAGearAdvisor.toc",
+        "Core.lua",
+        "Profiles.lua",
+        "README.md",
+        "Scoring.lua",
+        "manifest.json",
+        "tests/integration.lua",
+        "tests/scoring.lua"
+      ]
+    }
+  ]
+}

@@ -11,9 +11,11 @@ the WotLK, Legion and CoA variants are separate addons with separate settings.
 | [CoAGatheringAlerts](CoAGatheringAlerts/) | CoA client with world-position/minimap APIs | g1-20261029 gathering component, protocol 1 | Live herb/mineral minimap pulses and sound |
 | [CoALfgTracker](CoALfgTracker/) | CoA LFG objective tracker | g1-20261029 LFG status bridge, protocol 1 | Authoritative normal/heroic dungeon objective display |
 | [COAResourceMonitor](COAResourceMonitor/) | CoA client, interface 30300 | None | Simultaneous health, mana, rage and energy |
+| [CoAGearAdvisor](CoAGearAdvisor/) | CoA client, interface 30300 | No companion server module | Native class/spec stat priorities, weapon guidance, gear comparisons, movable launcher |
 
-The CoA packages are tied to the [coa-local-server](https://github.com/AzerothLabWorks/coa-local-server)
-**g1-20261029** source profile. They do not include a game client, game assets, credentials,
+The four original CoA packages are tied to the [coa-local-server](https://github.com/AzerothLabWorks/coa-local-server)
+**g1-20261029** source profile. Gear Advisor uses reviewed December 20 G1 class data and has its own
+release. These packages do not include a game client, game assets, credentials,
 character databases, premium collections, or the environmental enhancement packages. A 30300
 TOC alone is not evidence of stock WotLK compatibility.
 
@@ -23,7 +25,18 @@ It identifies the reviewed Ascension fork, our small cooldown fix, the separate 
 and the original component licenses. It is separate from the four packages below and is not installed by
 `Install-CoAAddons.ps1`. Retail WeakAuras is not a substitute.
 
-## Install CoA addons
+## Gear Advisor
+
+[Download CoAGearAdvisor 1.0.1](https://github.com/AzerothLabWorks/addons/releases/tag/gear-advisor-1.0.1)
+as a standalone ZIP. It covers all 21 CoA custom classes and 70 supported specializations using
+the reviewed December G1 profile. Discussing gear? Open the movable Gear Advisor launcher or
+type `/coagear`, then hover items for recommendations and stat changes against equipped gear.
+
+With the game closed, extract the ZIP so `CoAGearAdvisor.toc` is immediately inside
+`Interface/AddOns/CoAGearAdvisor`. Restart the client and enable the addon. See
+[the Gear Advisor guide](CoAGearAdvisor/README.md) for checksums, version scope and testing.
+
+## Install the original G1 addons
 
 Download the [G1 addon release](https://github.com/AzerothLabWorks/addons/releases/tag/g1-20261029) for
 ready-made ZIPs, `release.json` and `SHA256SUMS`. Keep all four ZIPs and `release.json` together when using
@@ -69,7 +82,9 @@ the server repository. Use a new output directory when rebuilding packages.
 The G1 versions of all four CoA addons have been used in the local CoA project. Gathering visual
 pings and LFG objective/completion behavior received player confirmation. The community GM realm
 confirmation UI and portable installer are changes tested offline; rendered acceptance and a
-fresh community installation remain separate acceptance tasks. No other WoW versions are claimed.
+fresh community installation remain separate acceptance tasks. Gear Advisor passed 760 offline
+assertions and the player confirmed the original advisor and Riftblade planning tooltip work.
+The updated movable launcher awaits rendered in-game acceptance. No other WoW versions are claimed.
 
 ```powershell
 python -m pip install -r tools/coa-release/requirements.txt
@@ -90,6 +105,7 @@ DBC validation for the LFG catalog is documented separately; game data is not co
 - Consider configurable gathering sound, cooldown and visual styling after real-world feedback.
 - Keep environmental patches and third-party addon downloads optional, credited and independently versioned.
 - Keep the separate Ascension WeakAuras package pinned, with source provenance, component notices and the matching client range repair.
+- Review Gear Advisor priorities as the deployed class data changes; collect community gear and launcher feedback.
 - Keep WotLK/Legion improvements on their own reviewed release tracks; they are unchanged by this CoA import.
 
 The [full server/gameplay roadmap](https://github.com/AzerothLabWorks/coa-local-server/blob/main/docs/roadmap.md)

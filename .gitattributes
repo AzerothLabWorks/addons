@@ -17,3 +17,5 @@
 /third-party/*.json text eol=lf
 /third-party/patches/*.patch -text -whitespace
 /.github/workflows/weakauras-coa.yml text eol=lf
+/CoAGearAdvisor/** text eol=lf
+/coa-gear-advisor.json text eol=lf
