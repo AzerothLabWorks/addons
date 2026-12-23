@@ -1,9 +1,9 @@
 name: CoA addons
 on:
   push:
-    paths: ['*CoA*/**', 'COAResourceMonitor/**', 'tools/coa-*/**', 'scripts/**', 'coa-addons.json', '.github/workflows/coa-addons.yml']
+    paths: ['*CoA*/**', 'COAResourceMonitor/**', 'tools/coa-*/**', 'scripts/**', 'coa-addons.json', 'coa-gear-advisor.json', '.github/workflows/coa-addons.yml']
   pull_request:
-    paths: ['*CoA*/**', 'COAResourceMonitor/**', 'tools/coa-*/**', 'scripts/**', 'coa-addons.json', '.github/workflows/coa-addons.yml']
+    paths: ['*CoA*/**', 'COAResourceMonitor/**', 'tools/coa-*/**', 'scripts/**', 'coa-addons.json', 'coa-gear-advisor.json', '.github/workflows/coa-addons.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,3 +23,8 @@ jobs:
         with:
           name: coa-g1-20261029
           path: dist/coa-g1-20261029/
+      - run: python tools/coa-release/package.py --manifest coa-gear-advisor.json --output dist/gear-advisor-1.0.1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gear-advisor-1.0.1
+          path: dist/gear-advisor-1.0.1/

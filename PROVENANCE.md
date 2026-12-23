@@ -34,3 +34,21 @@ The build reads the pinned Git tree, including license files omitted by upstream
 The WeakAuras code, bundled libraries, fonts and sounds retain their respective notices and terms. In
 particular, a GPL notice for the addon code does not relicense all included media. See the
 [WeakAuras guide](docs/weakauras-coa.md) and generated package provenance for details.
+
+## Separate Gear Advisor package
+
+The `gear-advisor-1.0.1` release preserves the four exact addon runtime files from the
+December 23, 2026 local G1 reference test. The source is maintained in
+[`CoAGearAdvisor/`](CoAGearAdvisor/) with its Lua fixtures and the checked
+[manifest](CoAGearAdvisor/manifest.json). All 21 CoA custom classes and 70 supported
+specializations use native identifiers and derived guidance from the retained December 20
+server profile. The per-specialization README identifies the source and limits of stat priority
+guidance, including the credit to Ascension Sidekick in the retained Playerbots source.
+
+The 760 mock-runtime assertions cover scoring, tooltip integration and the movable launcher.
+The reference player confirmed the original advisor and Riftblade planning tooltip. Live
+acceptance of the movable launcher remains pending. Only Lua, TOC, original text
+documentation, tests and licensing files are included; no DBC or game assets are distributed.
+
+The independent `coa-gear-advisor.json` release manifest preserves the existing
+`g1-20261029` four-addon package and the separate WeakAuras release.

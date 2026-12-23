@@ -28,6 +28,9 @@ def run_lua(path, addon):
 run_lua(ROOT / "tools/coa-addon-tests/test_core.lua", ROOT / "GMCommandCenter_CoA")
 run_lua(ROOT / "tools/coa-gathering-tests/cases.lua", ROOT / "CoAGatheringAlerts")
 run_lua(ROOT / "tools/coa-release/test_resource.lua", ROOT / "COAResourceMonitor")
+gear = ROOT / "CoAGearAdvisor"
+run_lua(gear / "tests/scoring.lua", gear / "Scoring.lua")
+run_lua(gear / "tests/integration.lua", gear)
 spec = importlib.util.spec_from_file_location("lfg_tests", ROOT / "tools/coa-release/test_lfg.py")
 lfg = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lfg)
@@ -52,6 +55,8 @@ with tempfile.TemporaryDirectory(prefix="coa-package-test-") as directory:
             (alternate / entry["id"] / name).write_bytes(text.replace("\n", "\r\n").encode("utf-8"))
     package.ROOT = alternate
     assert package.build(Path(directory) / "crlf-release") == manifest
+    assert manifest["release_id"] == "g1-20261029"
+    assert len(manifest["packages"]) == 4
     for entry in manifest["packages"]:
         with zipfile.ZipFile(first / entry["archive"]) as archive:
             assert set(archive.namelist()) == {entry["id"] + "/" + name for name in entry["files"]}
@@ -63,5 +68,42 @@ with tempfile.TemporaryDirectory(prefix="coa-package-test-") as directory:
         pass
     else:
         raise AssertionError("Existing release output was overwritten")
-print("PACKAGE TESTS PASSED: four complete deterministic packages across LF/CRLF checkouts, per-file/archive hashes, TOC coverage, no overwrite")
+    package.ROOT = ROOT
+    gear_manifest = ROOT / "coa-gear-advisor.json"
+    gear_first, gear_second = Path(directory) / "gear-one", Path(directory) / "gear-two"
+    release = package.build(gear_first, gear_manifest)
+    assert package.build(gear_second, gear_manifest) == release
+    assert {p.name: p.read_bytes() for p in gear_first.iterdir()} == {
+        p.name: p.read_bytes() for p in gear_second.iterdir()}
+    assert release["release_id"] == "gear-advisor-1.0.1"
+    assert len(release["packages"]) == 1
+    entry = release["packages"][0]
+    assert entry["id"] == "CoAGearAdvisor" and entry["version"] == "1.0.1"
+    metadata = json.loads((gear / "manifest.json").read_text(encoding="utf-8"))
+    assert metadata["version"] == entry["version"]
+    with zipfile.ZipFile(gear_first / entry["archive"]) as archive:
+        assert set(archive.namelist()) == {"CoAGearAdvisor/" + name for name in entry["files"]}
+        assert package.digest((gear_first / entry["archive"]).read_bytes()) == entry["sha256"]
+        for name, expected in entry["files"].items():
+            assert package.digest(archive.read("CoAGearAdvisor/" + name)) == expected
+        for name, expected in metadata["files"].items():
+            assert entry["files"][name] == expected
+        for name, expected in metadata["tests"].items():
+            assert entry["files"][name] == expected["sha256"]
+    alternate_gear = alternate / "CoAGearAdvisor"
+    alternate_gear.mkdir()
+    shutil.copyfile(gear_manifest, alternate / "coa-gear-advisor.json")
+    for name in entry["files"]:
+        target = alternate_gear / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((gear / name).read_text(encoding="utf-8").replace("\n", "\r\n").encode("utf-8"))
+    package.ROOT = alternate
+    assert package.build(Path(directory) / "gear-crlf", alternate / "coa-gear-advisor.json") == release
+    try:
+        package.build(gear_first, alternate / "coa-gear-advisor.json")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Existing Gear Advisor release output was overwritten")
+print("PACKAGE TESTS PASSED: four historical packages and standalone Gear Advisor; deterministic LF/CRLF source builds, exact per-file/archive hashes, TOC coverage, no overwrite")
 print("Offline scope only. LFG accepted-DBC validation is skipped without the external game data; real rendering, sound and server acceptance are separate.")

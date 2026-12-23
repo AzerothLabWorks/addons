@@ -9,7 +9,7 @@ and `COPYING` in each addon package for the full GPL version 2 text.
 
 This grant covers these new directories and release files:
 
-- `GMCommandCenter_CoA/`, `CoAGatheringAlerts/`, `CoALfgTracker/`, `COAResourceMonitor/`
+- `GMCommandCenter_CoA/`, `CoAGatheringAlerts/`, `CoALfgTracker/`, `COAResourceMonitor/`, `CoAGearAdvisor/`
 - `scripts/Install-CoAAddons.ps1`, `tools/coa-addon-tests/`, `tools/coa-gathering-tests/`, `tools/coa-release/`
 - The CoA release manifest, documentation and CoA CI workflow.
 - Authored source-packaging tooling under `tools/weakauras-coa/` and its source-lock metadata under `third-party/`.
@@ -28,5 +28,5 @@ The separate WeakAuras compatibility distribution is not covered by a blanket Az
 Its third-party Lua source, libraries, fonts and sounds retain the licenses and attribution from the pinned
 Ascension WeakAuras source. Compatibility patches to that source retain the target component's license.
 The builder preserves their notices. The preceding no-texture/no-sound statement
-describes the four authored CoA addon ZIPs; the separate WeakAuras ZIP includes upstream addon media under
+describes the authored CoA addon ZIPs; the separate WeakAuras ZIP includes upstream addon media under
 its own terms. See `docs/weakauras-coa.md`.
