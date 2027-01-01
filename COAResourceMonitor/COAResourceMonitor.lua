@@ -39,7 +39,9 @@ border:SetBackdropBorderColor(0.45, 0.45, 0.45, 0.9)
 frame.bars = {}
 
 local function FormatValue(resource, value, maximum)
-    if resource.key == "rage" and maximum > 100 then
+    -- CoA talent bonuses can raise the displayed cap above 100. Only a raw
+    -- Rage scale has 1000 units per standard full bar.
+    if resource.key == "rage" and maximum >= 1000 then
         return string.format("%.1f / %.1f", value / 10, maximum / 10)
     end
     return string.format("%d / %d", value, maximum)
@@ -89,7 +91,7 @@ local function UpdateBar(bar)
     -- Some custom classes report a zero maximum until the resource is first
     -- generated. Keep the resource visible so that transition can be observed.
     if maximum <= 0 then
-        maximum = resource.key == "rage" and 1000 or 100
+        maximum = 100
     end
     if value < 0 then value = 0 end
     if value > maximum then maximum = value end

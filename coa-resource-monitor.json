@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "release_id": "resource-monitor-1.0.1",
+  "compatibility": "Ascension CoA interface 30300. No server module required. Checked in game with the 110 Rage cap.",
+  "addons": [
+    {
+      "id": "COAResourceMonitor",
+      "version": "1.0.1",
+      "interface": 30300,
+      "requires_server": null,
+      "files": [
+        "COPYING",
+        "COAResourceMonitor.lua",
+        "COAResourceMonitor.toc",
+        "README.md"
+      ]
+    }
+  ]
+}

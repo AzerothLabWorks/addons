@@ -10,7 +10,7 @@ the WotLK, Legion and CoA variants are separate addons with separate settings.
 | [GMCommandCenter_CoA](GMCommandCenter_CoA/) | CoA client, interface 30300 | Reviewed CoA command profile; bot integration for bot buttons | Target-safe items, travel, bot roles and diagnostics |
 | [CoAGatheringAlerts](CoAGatheringAlerts/) | CoA client with world-position/minimap APIs | g1-20261029 gathering component, protocol 1 | Live herb/mineral minimap pulses and sound |
 | [CoALfgTracker](CoALfgTracker/) | CoA LFG objective tracker | g1-20261029 LFG status bridge, protocol 1 | Authoritative normal/heroic dungeon objective display |
-| [COAResourceMonitor](COAResourceMonitor/) | CoA client, interface 30300 | None | Simultaneous health, mana, rage and energy |
+| [COAResourceMonitor](COAResourceMonitor/) | CoA client, interface 30300 | None | Health, mana, Rage and Energy together, including talent bonuses |
 | [CoAGearAdvisor](CoAGearAdvisor/) | CoA client, interface 30300 | No companion server module | Native class/spec stat priorities, weapon guidance, gear comparisons, movable launcher |
 
 The four original CoA packages are tied to the [coa-local-server](https://github.com/AzerothLabWorks/coa-local-server)
@@ -25,6 +25,18 @@ It identifies the reviewed Ascension fork, our small cooldown fix, the separate 
 and the original component licenses. It is separate from the four packages below and is not installed by
 `Install-CoAAddons.ps1`. Retail WeakAuras is not a substitute.
 
+## Resource Monitor 1.0.1
+
+[Download COAResourceMonitor 1.0.1](https://github.com/AzerothLabWorks/addons/releases/download/resource-monitor-1.0.1/COAResourceMonitor-1.0.1.zip) · [Setup and controls](COAResourceMonitor/README.md)
+
+A talent that raised the Rage cap to 110 used to turn **104 / 110** into **10.4 / 11.0**.
+The monitor now shows the same units as the player frame. A Venomancer player confirmed the
+110 cap in game alongside **110 / 110** Energy.
+
+Close the game and replace the `COAResourceMonitor` folder in `Interface/AddOns` with the one in
+the ZIP. Your panel position and lock setting carry over. This standalone update works without a
+server change or the other G1 addons.
+
 ## Gear Advisor
 
 [Download CoAGearAdvisor 1.0.1](https://github.com/AzerothLabWorks/addons/releases/tag/gear-advisor-1.0.1)
@@ -37,6 +49,9 @@ With the game closed, extract the ZIP so `CoAGearAdvisor.toc` is immediately ins
 [the Gear Advisor guide](CoAGearAdvisor/README.md) for checksums, version scope and testing.
 
 ## Install the original G1 addons
+
+The October 29 download includes Resource Monitor 1.0.0. For the Rage fix, install the
+[standalone 1.0.1 ZIP](#resource-monitor-101) **after** the bundle, or build the updated bundle below.
 
 Download the [G1 addon release](https://github.com/AzerothLabWorks/addons/releases/tag/g1-20261029) for
 ready-made ZIPs, `release.json` and `SHA256SUMS`. Keep all four ZIPs and `release.json` together when using
@@ -55,12 +70,13 @@ With the game closed, copy the selected addon folders into your existing client'
 `addons-main` or version-directory layer. Restart the client and enable the addon at character
 selection. Keep the two server-dependent addons paired with the matching server profile.
 
-To build those same four ZIPs from source instead, use Python 3.10+:
+To build all four addons with Resource Monitor 1.0.1, use Python 3.10+ and the installer from this checkout.
+Keep the four `g1-20261029-r2` archives together with their own `release.json`.
 
 ```powershell
-python tools/coa-release/package.py --output dist/coa-g1-20261029
-pwsh scripts/Install-CoAAddons.ps1 -ClientPath 'C:\Games\MyCoAClient' -PackageDirectory dist/coa-g1-20261029 -Action Check
-pwsh scripts/Install-CoAAddons.ps1 -ClientPath 'C:\Games\MyCoAClient' -PackageDirectory dist/coa-g1-20261029 -Addons CoAGatheringAlerts,COAResourceMonitor -Action Install
+python tools/coa-release/package.py --output dist/coa-g1-20261029-r2
+pwsh scripts/Install-CoAAddons.ps1 -ClientPath 'C:\Games\MyCoAClient' -PackageDirectory dist/coa-g1-20261029-r2 -Action Check
+pwsh scripts/Install-CoAAddons.ps1 -ClientPath 'C:\Games\MyCoAClient' -PackageDirectory dist/coa-g1-20261029-r2 -Addons CoAGatheringAlerts,COAResourceMonitor -Action Install
 ```
 
 `Check` is the default and writes nothing. The PowerShell 7 installer validates release/package
@@ -79,7 +95,10 @@ the server repository. Use a new output directory when rebuilding packages.
 
 ## What is verified
 
-The G1 versions of all four CoA addons have been used in the local CoA project. Gathering visual
+Resource Monitor 1.0.1 passed Lua 5.1 tests for the 100 and 110 caps, a missing initial cap,
+raw tenths and talent changes. The player confirmed the corrected display in the CoA client.
+
+All four original G1 addons have been used in the local CoA project. Gathering visual
 pings and LFG objective/completion behavior received player confirmation. The community GM realm
 confirmation UI and portable installer are changes tested offline; rendered acceptance and a
 fresh community installation remain separate acceptance tasks. Gear Advisor passed 760 offline
