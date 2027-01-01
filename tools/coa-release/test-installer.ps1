@@ -30,6 +30,16 @@ try {
     $packages = Join-Path $testRoot 'Packages'
     & $Python (Join-Path $PSScriptRoot 'package.py') --output $packages
     Assert ($LASTEXITCODE -eq 0) 'Package generation failed.'
+    $releasePath = Join-Path $packages 'release.json'
+    $revision = Get-Content -LiteralPath $releasePath -Raw | ConvertFrom-Json -AsHashtable
+    Assert ($revision.release_id -ceq 'g1-20261029-r2') 'Expected the revised source bundle.'
+    $monitor = @($revision.packages | Where-Object { $_.id -ceq 'COAResourceMonitor' })
+    Assert ($monitor.Count -eq 1 -and $monitor[0].version -ceq '1.0.1') 'Rage fix missing from bundle.'
+    $unsupported = Join-Path $testRoot 'Unsupported'
+    New-Item -ItemType Directory -Path $unsupported | Out-Null
+    $revision.release_id = 'unknown-build'
+    $revision | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $unsupported 'release.json')
+    Fails { & $installer -ClientPath $client -PackageDirectory $unsupported -Action Check } 'Unsupported release manifest'
     & $installer -ClientPath $client -PackageDirectory $packages -Action Check | Out-Null
     Assert (-not (Test-Path -LiteralPath (Join-Path $testRoot 'CoAAddonBackups'))) 'Check wrote a backup.'
     Assert (Test-Path -LiteralPath (Join-Path $addons 'COAResourceMonitor\old.txt')) 'Check changed an addon.'

@@ -52,3 +52,13 @@ documentation, tests and licensing files are included; no DBC or game assets are
 
 The independent `coa-gear-advisor.json` release manifest preserves the existing
 `g1-20261029` four-addon package and the separate WeakAuras release.
+
+## CoA Resource Monitor 1.0.1
+
+The January 1, 2027 update corrects talent-boosted Rage on the CoA client. The Lua and TOC
+match the two files tested in game. The player confirmed a 110 Rage cap alongside 110 Energy.
+The Lua 5.1 fixture reproduces the former decimal display and covers the raw tenths scale.
+
+Use `coa-resource-monitor.json` for the standalone package. The four-addon source build now
+uses `g1-20261029-r2` with the same server profile and the updated Resource Monitor. The
+original `g1-20261029` tag preserves the 1.0.0 files, installer and hashes.

@@ -104,7 +104,7 @@ Plain $PackageDirectory
 $manifestPath = Join-Path $PackageDirectory 'release.json'
 Plain $manifestPath
 $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json -AsHashtable
-Require ($manifest.schema -eq 1 -and $manifest.release_id -ceq 'g1-20261029' -and $manifest.packages.Count -eq 4) 'Unsupported release manifest.'
+Require ($manifest.schema -eq 1 -and $manifest.release_id -cin @('g1-20261029','g1-20261029-r2') -and $manifest.packages.Count -eq 4) 'Unsupported release manifest.'
 Require ($Addons.Count -gt 0 -and $Addons.Count -le 4 -and @($Addons | Sort-Object -Unique).Count -eq $Addons.Count) 'Choose one or more unique addons.'
 $packageIds = @($manifest.packages | ForEach-Object { $_.id })
 Require (@($packageIds | Sort-Object -Unique).Count -eq 4 -and @($packageIds | Where-Object { $_ -cnotin $Known }).Count -eq 0) 'Unexpected release packages.'

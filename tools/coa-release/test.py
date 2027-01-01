@@ -55,7 +55,7 @@ with tempfile.TemporaryDirectory(prefix="coa-package-test-") as directory:
             (alternate / entry["id"] / name).write_bytes(text.replace("\n", "\r\n").encode("utf-8"))
     package.ROOT = alternate
     assert package.build(Path(directory) / "crlf-release") == manifest
-    assert manifest["release_id"] == "g1-20261029"
+    assert manifest["release_id"] == "g1-20261029-r2"
     assert len(manifest["packages"]) == 4
     for entry in manifest["packages"]:
         with zipfile.ZipFile(first / entry["archive"]) as archive:
@@ -69,6 +69,16 @@ with tempfile.TemporaryDirectory(prefix="coa-package-test-") as directory:
     else:
         raise AssertionError("Existing release output was overwritten")
     package.ROOT = ROOT
+    monitor_manifest = ROOT / "coa-resource-monitor.json"
+    monitor_dir = Path(directory) / "monitor"
+    monitor = package.build(monitor_dir, monitor_manifest)
+    assert monitor["release_id"] == "resource-monitor-1.0.1"
+    assert len(monitor["packages"]) == 1
+    entry = monitor["packages"][0]
+    assert entry["id"] == "COAResourceMonitor" and entry["version"] == "1.0.1"
+    assert entry["requires_server"] is None
+    assert entry == next(p for p in manifest["packages"] if p["id"] == entry["id"])
+    assert (monitor_dir / entry["archive"]).read_bytes() == (first / entry["archive"]).read_bytes()
     gear_manifest = ROOT / "coa-gear-advisor.json"
     gear_first, gear_second = Path(directory) / "gear-one", Path(directory) / "gear-two"
     release = package.build(gear_first, gear_manifest)
@@ -105,5 +115,5 @@ with tempfile.TemporaryDirectory(prefix="coa-package-test-") as directory:
         pass
     else:
         raise AssertionError("Existing Gear Advisor release output was overwritten")
-print("PACKAGE TESTS PASSED: four historical packages and standalone Gear Advisor; deterministic LF/CRLF source builds, exact per-file/archive hashes, TOC coverage, no overwrite")
+print("PACKAGE TESTS PASSED: four G1 packages, standalone Resource Monitor and Gear Advisor; deterministic LF/CRLF source builds, exact per-file/archive hashes, TOC coverage, no overwrite")
 print("Offline scope only. LFG accepted-DBC validation is skipped without the external game data; real rendering, sound and server acceptance are separate.")

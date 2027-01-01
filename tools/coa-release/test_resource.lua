@@ -40,9 +40,29 @@ monitor.scripts.OnUpdate(nil,0.05)
 assert(monitor.bars[4].value==40)
 monitor.scripts.OnUpdate(nil,0.05)
 assert(monitor.bars[4].value==70)
-maxima[1]=0
-monitor.scripts.OnEvent(monitor,'UNIT_RAGE','player')
-assert(monitor.bars[3].maximum==1000)
+local function checkRage(current, cap, event, label, expectedMax)
+    values[1], maxima[1] = current, cap
+    monitor.scripts.OnEvent(monitor, event, 'player')
+    local bar = monitor.bars[3]
+    assert(bar.valueText.text == label, label .. ' expected, got ' .. bar.valueText.text)
+    assert(bar.value == current and bar.maximum == expectedMax)
+end
+
+values[0], maxima[0] = 2865, 3141
+values[3], maxima[3] = 110, 110
+checkRage(104, 110, 'UNIT_MAXRAGE', '104 / 110', 110)
+assert(monitor.bars[1].valueText.text == '75 / 100')
+assert(monitor.bars[2].valueText.text == '2865 / 3141')
+assert(monitor.bars[4].valueText.text == '110 / 110')
+checkRage(0, 110, 'UNIT_RAGE', '0 / 110', 110)
+checkRage(110, 110, 'UNIT_RAGE', '110 / 110', 110)
+checkRage(60, 100, 'UNIT_MAXRAGE', '60 / 100', 100)
+checkRage(0, 0, 'UNIT_RAGE', '0 / 100', 100)
+checkRage(60, 120, 'UNIT_DISPLAYPOWER', '60 / 120', 120)
+checkRage(1040, 1100, 'UNIT_MAXRAGE', '104.0 / 110.0', 1100)
+values[1], maxima[1] = 104, 110
+monitor.scripts.OnUpdate(monitor, 0.1)
+assert(monitor.bars[3].valueText.text == '104 / 110')
 env.SlashCmdList.COARESMON('lock')
 assert(env.COAResourceMonitorDB.locked and not monitor.mouse)
 env.SlashCmdList.COARESMON('unlock')

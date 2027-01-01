@@ -19,3 +19,4 @@
 /.github/workflows/weakauras-coa.yml text eol=lf
 /CoAGearAdvisor/** text eol=lf
 /coa-gear-advisor.json text eol=lf
+/coa-resource-monitor.json text eol=lf
